@@ -476,7 +476,6 @@ def circuit : FormalCircuit F field field where
 
 end Poseidon1
 
-
 /-
 ============================================================================
 POSEIDON2 (2 inputs, t=3)
@@ -804,7 +803,6 @@ theorem soundness : Soundness F (Input := fields 2) (Output := field)
     Specs.PoseidonOptimized.poseidon2Permutation input by simp [← this]
   simp_all [Specs.PoseidonOptimized.poseidon2Permutation]
 
-
 theorem completeness : Completeness F (Input := fields 2) (Output := field) main (fun _ => True) := by
   circuit_proof_start [InitialArk.circuit, ApplyFullRounds_t3.circuit, FullRound_t3.circuit,
     ApplyPartialRoundsOpt_t3.circuit, ApplyPartialRoundsOpt_t3.Assumptions]
@@ -815,7 +813,6 @@ def circuit : FormalCircuit F (fields 2) field where
   Spec
   soundness
   completeness
-
 
 /-
 ----------------------------------------------------------------------------
@@ -843,7 +840,6 @@ example : Specs.PoseidonOptimized.poseidon2Opt #v[(1 : F), 2]
   native_decide
 
 end Poseidon2
-
 
 /-
 ============================================================================
@@ -902,7 +898,6 @@ def circuit : FormalCircuit F (fields 3) (fields 4) where
     circuit_proof_all
 
 end InitialArk
-
 
 namespace FullRound_t4
 
@@ -964,7 +959,6 @@ def circuit (C : Vector ℕ 88) (M : Vector (Vector ℕ 4) 4) (offset : Fin 85) 
   completeness := completeness C M offset
 
 end FullRound_t4
-
 
 namespace PartialRoundOpt_t4
 
@@ -1041,7 +1035,6 @@ private lemma partialRoundsOpt_t4_induction
       intro i hi
       have hi' := h_round (i + 1) (by omega)
       convert hi' using 2 <;> omega
-
 
 namespace ApplyPartialRoundsOpt_t4
 
@@ -1145,7 +1138,6 @@ def circuit (offset : ℕ) (h : offset + 8 < 85) :
 
 end ApplyFullRounds_t4
 
-
 /-- Top-level circomlib `Poseidon(3)`: 3 field inputs, 1 field output. -/
 def main (input : Vector (Expression F) 3) : Circuit F (Expression F) := do
   let state ← InitialArk.circuit input
@@ -1178,7 +1170,6 @@ theorem soundness : Soundness F (Input := fields 3) (Output := field)
   suffices #v[env.get (i₀ + 576), env.get (i₀ + 577), env.get (i₀ + 578), env.get (i₀ + 579)] =
     Specs.PoseidonOptimized.poseidon3Permutation input by simp [← this]
   simp_all [Specs.PoseidonOptimized.poseidon3Permutation]
-
 
 set_option maxHeartbeats 4000000 in
 theorem completeness : Completeness F (Input := fields 3) (Output := field) main (fun _ => True) := by
